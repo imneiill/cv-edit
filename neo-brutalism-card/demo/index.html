@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neo Brutalism Card Demo</title>
+  <link rel="stylesheet" href="../dist/neo-brutalism-card.css">
+  <style>
+    /* Demo page styles */
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      padding: 2rem;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+      background-color: #f5f5f5;
+      min-height: 100vh;
+    }
+
+    .demo-container {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .demo-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .demo-header h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #000;
+      margin: 0 0 1rem;
+      letter-spacing: -0.03em;
+    }
+
+    .demo-header p {
+      font-size: 1.25rem;
+      color: #333;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      align-items: start;
+    }
+
+    /* Card wrapper for demo - adds spacing */
+    .demo-card-wrapper {
+      perspective: 1000px;
+    }
+
+    /* Code snippet styling */
+    .code-block {
+      background: #1a1a1a;
+      color: #e0e0e0;
+      padding: 1.5rem;
+      border-radius: 8px;
+      border: 2px solid #000;
+      box-shadow: 8px 8px 0 rgba(0,0,0,1);
+      font-family: 'Monaco', 'Menlo', 'Ubuntu Mono', monospace;
+      font-size: 0.875rem;
+      line-height: 1.6;
+      overflow-x: auto;
+      margin: 2rem 0;
+    }
+
+    .code-block .comment { color: #6a9955; }
+    .code-block .keyword { color: #c586c0; }
+    .code-block .string { color: #ce9178; }
+    .code-block .class { color: #4ec9b0; }
+    .code-block .property { color: #9cdcfe; }
+
+    .usage-section {
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 2px solid #000;
+    }
+
+    .usage-section h2 {
+      font-size: 2rem;
+      font-weight: 800;
+      margin: 0 0 1.5rem;
+    }
+
+    .color-legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin: 1.5rem 0;
+    }
+
+    .color-swatch {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.5rem 1rem;
+      border: 2px solid #000;
+      border-radius: 4px;
+      background: #fff;
+      box-shadow: 4px 4px 0 rgba(0,0,0,1);
+      font-weight: 600;
+      font-size: 0.875rem;
+    }
+
+    .color-swatch::before {
+      content: '';
+      width: 20px;
+      height: 20px;
+      border: 2px solid #000;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+
+    .color-swatch.yellow::before { background: #ffeb00; }
+    .color-swatch.pink::before { background: #ff006e; }
+    .color-swatch.blue::before { background: #00a6fb; }
+    .color-swatch.green::before { background: #06d6a0; }
+    .color-swatch.orange::before { background: #ff9f1c; }
+    .color-swatch.purple::before { background: #8338ec; }
+  </style>
+</head>
+<body>
+  <div class="demo-container">
+    <header class="demo-header">
+      <h1>Neo Brutalism Card</h1>
+      <p>Bold, high-contrast card components with thick borders, offset shadows, and vibrant accent colors. Built with pure HTML & CSS — no JavaScript required.</p>
+    </header>
+
+    <div class="card-grid">
+      <!-- Yellow Accent -->
+      <div class="demo-card-wrapper">
+        <article class="nb-card nb-card--yellow">
+          <a href="#" class="nb-card__link" aria-label="Read more about Neo Brutallism">
+            <figure class="nb-card__figure">
+              <img src="https://picsum.photos/seed/neo1/640/320.jpg" alt="Neo brutalism architecture" class="nb-card__image" loading="lazy">
+            </figure>
+            <div class="nb-card__content">
+              <p class="nb-card__date">May 15th, 2023</p>
+              <h1 class="nb-card__title">Neo Brutallism</h1>
+              <p class="nb-card__description">Neobrutalism is an aesthetic characterized by high contrast elements, bright colors, and bold shapes. It is often used to make a statement, as it is meant to be eye-catching and stand out to the viewer.</p>
+              <strong class="nb-card__read-more">Read More</strong>
+            </div>
+          </a>
+        </article>
+      </div>
+
+      <!-- Pink Accent -->
+      <div class="demo-card-wrapper">
+        <article class="nb-card nb-card--pink">
+          <a href="#" class="nb-card__link" aria-label="Read more about Bold Typography">
+            <figure class="nb-card__figure">
+              <img src="https://picsum.photos/seed/neo2/640/320.jpg" alt="Bold typography design" class="nb-card__image" loading="lazy">
+            </figure>
+            <div class="nb-card__content">
+              <p class="nb-card__date">June 22nd, 2023</p>
+              <h1 class="nb-card__title">Bold Typography</h1>
+              <p class="nb-card__description">Typography that demands attention. Using weight, scale, and contrast to create hierarchy that guides the eye through content with purpose and clarity.</p>
+              <strong class="nb-card__read-more">Read More</strong>
+            </div>
+          </a>
+        </article>
+      </div>
+
+      <!-- Blue Accent -->
+      <div class="demo-card-wrapper">
+        <article class="nb-card nb-card--blue">
+          <a href="#" class="nb-card__link" aria-label="Read more about High Contrast UI">
+            <figure class="nb-card__figure">
+              <img src="https://picsum.photos/seed/neo3/640/320.jpg" alt="High contrast UI design" class="nb-card__image" loading="lazy">
+            </figure>
+            <div class="nb-card__content">
+              <p class="nb-card__date">July 10th, 2023</p>
+              <h1 class="nb-card__title">High Contrast UI</h1>
+              <p class="nb-card__description">Interfaces that refuse to be ignored. Black borders, offset shadows, and pure color fills create depth without gradients or subtle shadows.</p>
+              <strong class="nb-card__read-more">Read More</strong>
+            </div>
+          </a>
+        </article>
+      </div>
+
+      <!-- Green Accent -->
+      <div class="demo-card-wrapper">
+        <article class="nb-card nb-card--green">
+          <a href="#" class="nb-card__link" aria-label="Read more about Vibrant Color Systems">
+            <figure class="nb-card__figure">
+              <img src="https://picsum.photos/seed/neo4/640/320.jpg" alt="Vibrant color palette" class="nb-card__image" loading="lazy">
+            </figure>
+            <div class="nb-card__content">
+              <p class="nb-card__date">August 5th, 2023</p>
+              <h1 class="nb-card__title">Vibrant Color Systems</h1>
+              <p class="nb-card__description">Color as communication, not decoration. Six distinct accent colors that maintain accessibility while delivering maximum visual impact across all contexts.</p>
+              <strong class="nb-card__read-more">Read More</strong>
+            </div>
+          </a>
+        </article>
+      </div>
+
+      <!-- Orange Accent -->
+      <div class="demo-card-wrapper">
+        <article class="nb-card nb-card--orange">
+          <a href="#" class="nb-card__link" aria-label="Read more about Offset Shadows">
+            <figure class="nb-card__figure">
+              <img src="https://picsum.photos/seed/neo5/640/320.jpg" alt="Offset shadow effect" class="nb-card__image" loading="lazy">
+            </figure>
+            <div class="nb-card__content">
+              <p class="nb-card__date">September 18th, 2023</p>
+              <h1 class="nb-card__title">Offset Shadows</h1>
+              <p class="nb-card__description">The signature 8px offset shadow creates tangible depth. On hover, the shadow extends further while the card lifts — a tactile interaction that feels physical.</p>
+              <strong class="nb-card__read-more">Read More</strong>
+            </div>
+          </a>
+        </article>
+      </div>
+
+      <!-- Purple Accent -->
+      <div class="demo-card-wrapper">
+        <article class="nb-card nb-card--purple">
+          <a href="#" class="nb-card__link" aria-label="Read more about Accessible Brutalism">
+            <figure class="nb-card__figure">
+              <img src="https://picsum.photos/seed/neo6/640/320.jpg" alt="Accessible design" class="nb-card__image" loading="lazy">
+            </figure>
+            <div class="nb-card__content">
+              <p class="nb-card__date">October 30th, 2023</p>
+              <h1 class="nb-card__title">Accessible Brutalism</h1>
+              <p class="nb-card__description">Bold doesn't mean inaccessible. Reduced motion support, high contrast mode, focus indicators, and semantic HTML ensure everyone experiences the design.</p>
+              <strong class="nb-card__read-more">Read More</strong>
+            </div>
+          </a>
+        </article>
+      </div>
+    </div>
+
+    <section class="usage-section">
+      <h2>Usage</h2>
+
+      <h3>HTML Structure</h3>
+      <pre class="code-block"><span class="comment"><!-- Basic card --></span>
+<span class="keyword"><article</span> <span class="property">class=</span><span class="string">"nb-card nb-card--yellow"</span><span class="keyword">></span>
+  <span class="keyword"><a</span> <span class="property">href=</span><span class="string">"#"</span> <span class="property">class=</span><span class="string">"nb-card__link"</span> <span class="property">aria-label=</span><span class="string">"Read more about Title"</span><span class="keyword">></span>
+    <span class="keyword"><figure</span> <span class="property">class=</span><span class="string">"nb-card__figure"</span><span class="keyword">></span>
+      <span class="keyword"><img</span> <span class="property">src=</span><span class="string">"image.jpg"</span> <span class="property">alt=</span><span class="string">"Description"</span> <span class="property">class=</span><span class="string">"nb-card__image"</span> <span class="property">loading=</span><span class="string">"lazy"</span><span class="keyword">></span>
+    <span class="keyword"></figure></span>
+    <span class="keyword"><div</span> <span class="property">class=</span><span class="string">"nb-card__content"</span><span class="keyword">></span>
+      <span class="keyword"><p</span> <span class="property">class=</span><span class="string">"nb-card__date"</span><span class="keyword">></span>May 15th, 2023<span class="keyword"></p></span>
+      <span class="keyword"><h1</span> <span class="property">class=</span><span class="string">"nb-card__title"</span><span class="keyword">></span>Card Title<span class="keyword"></h1></span>
+      <span class="keyword"><p</span> <span class="property">class=</span><span class="string">"nb-card__description"</span><span class="keyword">></span>Description text...<span class="keyword"></p></span>
+      <span class="keyword"><strong</span> <span class="property">class=</span><span class="string">"nb-card__read-more"</span><span class="keyword">></span>Read More<span class="keyword"></strong></span>
+    <span class="keyword"></div></span>
+  <span class="keyword"></a></span>
+<span class="keyword"></article></span></pre>
+
+      <h3>Accent Color Variants</h3>
+      <p>Add one of these modifier classes to <code>.nb-card</code>:</p>
+      <div class="color-legend">
+        <span class="color-swatch yellow">Yellow <code>nb-card--yellow</code></span>
+        <span class="color-swatch pink">Pink <code>nb-card--pink</code></span>
+        <span class="color-swatch blue">Blue <code>nb-card--blue</code></span>
+        <span class="color-swatch green">Green <code>nb-card--green</code></span>
+        <span class="color-swatch orange">Orange <code>nb-card--orange</code></span>
+        <span class="color-swatch purple">Purple <code>nb-card--purple</code></span>
+      </div>
+
+      <h3>CSS Custom Properties (Theming)</h3>
+      <pre class="code-block"><span class="keyword">:root</span> {
+  <span class="comment">/* Override these for custom theming */</span>
+  <span class="property">--nb-border-width</span>: <span class="string">2px</span>;
+  <span class="property">--nb-shadow-offset</span>: <span class="string">8px</span>;
+  <span class="property">--nb-shadow-color</span>: <span class="string">rgba(0, 0, 0, 1)</span>;
+  <span class="property">--nb-radius</span>: <span class="string">8px</span>;
+  <span class="property">--nb-transition-duration</span>: <span class="string">150ms</span>;
+  <span class="property">--nb-transition-easing</span>: <span class="string">ease-out</span>;
+}</pre>
+
+      <h3>React Component</h3>
+      <pre class="code-block"><span class="keyword">import</span> NeoBrutalismCard <span class="keyword">from</span> <span class="string">'./NeoBrutalismCard'</span>;
+
+<span class="keyword"><NeoBrutalismCard</span>
+  <span class="property">imageSrc=</span><span class="string">"https://example.com/image.jpg"</span>
+  <span class="property">imageAlt=</span><span class="string">"Card thumbnail"</span>
+  <span class="property">date=</span><span class="string">"May 15th, 2023"</span>
+  <span class="property">title=</span><span class="string">"Neo Brutallism"</span>
+  <span class="property">description=</span><span class="string">"Your description here..."</span>
+  <span class="property">linkText=</span><span class="string">"Read More"</span>
+  <span class="property">linkHref=</span><span class="string">"/article/neo-brutalism"</span>
+  <span class="property">accentColor=</span><span class="string">"yellow"</span> <span class="comment">{/* yellow, pink, blue, green, orange, purple */}</span>
+<span class="keyword">/></span></pre>
+    </section>
+  </div>
+</body>
+</html>

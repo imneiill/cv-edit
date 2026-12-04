@@ -1,0 +1,256 @@
+/* Neo Brutalism Card Styles */
+/* ============================================
+   Design System Tokens
+   ============================================ */
+
+.card {
+  --border-width: 2px;
+  --shadow-offset: 8px;
+  --shadow-color: rgba(0, 0, 0, 1);
+  --radius: 8px;
+  --transition-duration: 150ms;
+  --transition-easing: ease-out;
+
+  width: 100%;
+  max-width: 320px; /* w-80 equivalent */
+  height: 100%;
+  min-height: 400px;
+  border: var(--border-width) solid #000;
+  border-radius: var(--radius);
+  background-color: #fff;
+  box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--shadow-color);
+  transition:
+    box-shadow var(--transition-duration) var(--transition-easing),
+    transform var(--transition-duration) var(--transition-easing);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Hover effect: shift shadow to create "lift" illusion */
+.card:hover {
+  box-shadow:
+    calc(var(--shadow-offset) * 1.5) calc(var(--shadow-offset) * 1.5) 0 var(--shadow-color);
+  transform: translate(-4px, -4px);
+}
+
+/* Focus visible for accessibility */
+.card:focus-within {
+  outline: 3px solid #000;
+  outline-offset: 2px;
+}
+
+/* Accent Color Variants */
+/* Each variant changes the figure background and read more text color */
+
+.accentYellow .figure {
+  background-color: #ffeb00;
+}
+.accentYellow .readMore {
+  color: #ffeb00;
+}
+
+.accentPink .figure {
+  background-color: #ff006e;
+}
+.accentPink .readMore {
+  color: #ff006e;
+}
+
+.accentBlue .figure {
+  background-color: #00a6fb;
+}
+.accentBlue .readMore {
+  color: #00a6fb;
+}
+
+.accentGreen .figure {
+  background-color: #06d6a0;
+}
+.accentGreen .readMore {
+  color: #06d6a0;
+}
+
+.accentOrange .figure {
+  background-color: #ff9f1c;
+}
+.accentOrange .readMore {
+  color: #ff9f1c;
+}
+
+.accentPurple .figure {
+  background-color: #8338ec;
+}
+.accentPurple .readMore {
+  color: #8338ec;
+}
+
+/* Article Layout */
+.article {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.cardLink {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+  height: 100%;
+}
+
+.cardLink:focus-visible {
+  outline: none;
+}
+
+/* Figure / Image Container */
+.figure {
+  width: 100%;
+  height: 50%; /* h-1/2 equivalent */
+  border-bottom: var(--border-width) solid #000;
+  overflow: hidden;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform var(--transition-duration) var(--transition-easing);
+}
+
+.card:hover .image {
+  transform: scale(1.05);
+}
+
+/* Content Area */
+.content {
+  flex: 1;
+  padding: 1.5rem; /* px-6 py-5 equivalent */
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 0;
+}
+
+/* Typography */
+.date {
+  font-size: 0.875rem; /* text-base equivalent ~14px */
+  font-weight: 400;
+  color: #000;
+  margin: 0 0 1rem;
+  opacity: 0.6;
+}
+
+.title {
+  font-size: 2rem; /* text-[32px] equivalent */
+  font-weight: 800;
+  line-height: 1.1;
+  color: #000;
+  margin: 0 0 1rem;
+  letter-spacing: -0.02em;
+}
+
+.description {
+  font-size: 0.75rem; /* text-xs equivalent ~12px */
+  line-height: 1.5;
+  color: #000;
+  margin: 0 0 1.5rem;
+  opacity: 0.7;
+  display: -webkit-box;
+  -webkit-line-clamp: 4;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.readMore {
+  font-size: 0.875rem; /* text-base equivalent */
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  transition: opacity var(--transition-duration) var(--transition-easing);
+}
+
+.readMore:hover {
+  opacity: 0.7;
+}
+
+/* ============================================
+   Responsive Adjustments
+   ============================================ */
+
+@media (max-width: 640px) {
+  .card {
+    max-width: 100%;
+    min-height: auto;
+  }
+
+  .title {
+    font-size: 1.5rem;
+  }
+
+  .content {
+    padding: 1rem;
+  }
+}
+
+/* ============================================
+   Reduced Motion
+   ============================================ */
+
+@media (prefers-reduced-motion: reduce) {
+  .card,
+  .image {
+    transition: none;
+  }
+}
+
+/* ============================================
+   High Contrast Mode
+   ============================================ */
+
+@media (prefers-contrast: high) {
+  .card {
+    --shadow-color: #000;
+    box-shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--shadow-color);
+  }
+
+  .card:hover {
+    box-shadow:
+      calc(var(--shadow-offset) * 1.5) calc(var(--shadow-offset) * 1.5) 0 var(--shadow-color);
+  }
+
+  .figure {
+    border-bottom-width: 3px;
+  }
+}
+
+/* ============================================
+   Dark Mode Support (Optional)
+   ============================================ */
+
+@media (prefers-color-scheme: dark) {
+  .card {
+    background-color: #1a1a1a;
+    border-color: #fff;
+    --shadow-color: rgba(255, 255, 255, 1);
+  }
+
+  .date,
+  .title,
+  .description {
+    color: #fff;
+  }
+
+  .card:hover {
+    --shadow-color: rgba(255, 255, 255, 1);
+  }
+
+  @media (prefers-contrast: high) {
+    .card {
+      --shadow-color: #fff;
+    }
+  }
+}

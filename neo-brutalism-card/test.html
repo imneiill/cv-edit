@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Neo Brutalism Card - Visual Test</title>
+  <link rel="stylesheet" href="dist/neo-brutalism-card.css">
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 2rem;
+      font-family: system-ui, sans-serif;
+      background: #fafafa;
+    }
+    .test-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 2rem;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .test-card { perspective: 1000px; }
+    h1 { text-align: center; font-weight: 800; margin-bottom: 2rem; }
+    .label { text-align: center; margin-top: 0.5rem; font-weight: 600; color: #666; }
+  </style>
+</head>
+<body>
+  <h1>Neo Brutalism Card — Visual Test</h1>
+  <div class="test-grid">
+    <div class="test-card">
+      <article class="nb-card nb-card--yellow">
+        <a href="#" class="nb-card__link" aria-label="Yellow card">
+          <figure class="nb-card__figure">
+            <img src="https://picsum.photos/seed/yellow/640/320.jpg" alt="Yellow test" class="nb-card__image" loading="lazy">
+          </figure>
+          <div class="nb-card__content">
+            <p class="nb-card__date">Test Date</p>
+            <h1 class="nb-card__title">Yellow Accent</h1>
+            <p class="nb-card__description">Bright, energetic yellow for optimistic content. High visibility on both light and dark backgrounds.</p>
+            <strong class="nb-card__read-more">Read More</strong>
+          </div>
+        </a>
+      </article>
+      <p class="label">nb-card--yellow</p>
+    </div>
+
+    <div class="test-card">
+      <article class="nb-card nb-card--pink">
+        <a href="#" class="nb-card__link" aria-label="Pink card">
+          <figure class="nb-card__figure">
+            <img src="https://picsum.photos/seed/pink/640/320.jpg" alt="Pink test" class="nb-card__image" loading="lazy">
+          </figure>
+          <div class="nb-card__content">
+            <p class="nb-card__date">Test Date</p>
+            <h1 class="nb-card__title">Pink Accent</h1>
+            <p class="nb-card__description">Vibrant magenta pink for bold statements. Excellent contrast against white and black.</p>
+            <strong class="nb-card__read-more">Read More</strong>
+          </div>
+        </a>
+      </article>
+      <p class="label">nb-card--pink</p>
+    </div>
+
+    <div class="test-card">
+      <article class="nb-card nb-card--blue">
+        <a href="#" class="nb-card__link" aria-label="Blue card">
+          <figure class="nb-card__figure">
+            <img src="https://picsum.photos/seed/blue/640/320.jpg" alt="Blue test" class="nb-card__image" loading="lazy">
+          </figure>
+          <div class="nb-card__content">
+            <p class="nb-card__date">Test Date</p>
+            <h1 class="nb-card__title">Blue Accent</h1>
+            <p class="nb-card__description">Electric cyan blue for tech-forward content. High visibility and modern feel.</p>
+            <strong class="nb-card__read-more">Read More</strong>
+          </div>
+        </a>
+      </article>
+      <p class="label">nb-card--blue</p>
+    </div>
+
+    <div class="test-card">
+      <article class="nb-card nb-card--green">
+        <a href="#" class="nb-card__link" aria-label="Green card">
+          <figure class="nb-card__figure">
+            <img src="https://picsum.photos/seed/green/640/320.jpg" alt="Green test" class="nb-card__image" loading="lazy">
+          </figure>
+          <div class="nb-card__content">
+            <p class="nb-card__date">Test Date</p>
+            <h1 class="nb-card__title">Green Accent</h1>
+            <p class="nb-card__description">Fresh mint green for growth and success themes. Great on dark mode too.</p>
+            <strong class="nb-card__read-more">Read More</strong>
+          </div>
+        </a>
+      </article>
+      <p class="label">nb-card--green</p>
+    </div>
+
+    <div class="test-card">
+      <article class="nb-card nb-card--orange">
+        <a href="#" class="nb-card__link" aria-label="Orange card">
+          <figure class="nb-card__figure">
+            <img src="https://picsum.photos/seed/orange/640/320.jpg" alt="Orange test" class="nb-card__image" loading="lazy">
+          </figure>
+          <div class="nb-card__content">
+            <p class="nb-card__date">Test Date</p>
+            <h1 class="nb-card__title">Orange Accent</h1>
+            <p class="nb-card__description">Warm orange for creative and energetic content. Strong visual hierarchy.</p>
+            <strong class="nb-card__read-more">Read More</strong>
+          </div>
+        </a>
+      </article>
+      <p class="label">nb-card--orange</p>
+    </div>
+
+    <div class="test-card">
+      <article class="nb-card nb-card--purple">
+        <a href="#" class="nb-card__link" aria-label="Purple card">
+          <figure class="nb-card__figure">
+            <img src="https://picsum.photos/seed/purple/640/320.jpg" alt="Purple test" class="nb-card__image" loading="lazy">
+          </figure>
+          <div class="nb-card__content">
+            <p class="nb-card__date">Test Date</p>
+            <h1 class="nb-card__title">Purple Accent</h1>
+            <p class="nb-card__description">Deep violet purple for premium and creative content. Sophisticated contrast.</p>
+            <strong class="nb-card__read-more">Read More</strong>
+          </div>
+        </a>
+      </article>
+      <p class="label">nb-card--purple</p>
+    </div>
+  </div>
+</body>
+</html>
