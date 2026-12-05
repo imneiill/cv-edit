@@ -1,0 +1,32 @@
+
+#l1 {
+    font-size: 70px;  
+    background-color: #f6f3ad;  
+    width: 100%;
+    border: 1px solid #e76161;
+  background-image:url("b1.jpg");
+  backgraound-size: cover;
+}
+
+#l2 {
+    font-size: 30px;    
+    background-color: #96e055; 
+    background-image: linear-gradient(to right, #96e055, #f9f9f9);
+    color: #e76161;   
+    background-image:url("b2.jpg"); 
+    width: 50%;  
+    border: 5px solid #e76161;
+}
+#l3 {
+    font-size: 30px;   
+    background-color: #bb5b38; 
+    background-image: linear-gradient(to right, #5ed0ec, #924545);
+    color: #e76161;      
+}
+#l4 {
+    font-size: 30px;   
+    background-color: #bb5b38; 
+    background-image: linear-gradient(to right, #5ed0ec, #924545);
+    color: #e76161;    
+    background-image:url("b2.jpg");  
+}

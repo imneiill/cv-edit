@@ -1,12 +1,8 @@
 /**
  * Shared TypeScript types for Video Editor Platform
- * Used by both client and server
  */
 
-// ============================================
 // User & Authentication Types
-// ============================================
-
 export type UserRole = 'client' | 'admin';
 
 export interface User {
@@ -17,25 +13,14 @@ export interface User {
   role: UserRole;
   createdAt: Date;
   updatedAt: Date;
-  // Client-specific
   phoneNumber?: string;
   instagramHandle?: string;
-  // Admin-specific
   businessName?: string;
   businessDescription?: string;
   website?: string;
 }
 
-export interface AuthTokens {
-  accessToken: string;
-  refreshToken: string;
-  expiresIn: number;
-}
-
-// ============================================
 // Portfolio Types
-// ============================================
-
 export interface PortfolioItem {
   id: string;
   title: string;
@@ -44,7 +29,7 @@ export interface PortfolioItem {
   videoUrl: string;
   category: VideoCategory;
   tags: string[];
-  duration: string; // e.g., "0:45"
+  duration: string;
   clientName?: string;
   projectDate: Date;
   isFeatured: boolean;
@@ -76,21 +61,18 @@ export const VIDEO_CATEGORIES: { value: VideoCategory; label: string }[] = [
   { value: 'other', label: 'Other' },
 ];
 
-// ============================================
 // Service & Pricing Types
-// ============================================
-
 export interface ServicePackage {
   id: string;
   name: string;
   description: string;
   shortDescription: string;
-  price: number; // in INR (paise for Razorpay)
+  price: number;
   currency: 'INR';
   features: string[];
   deliveryTimeDays: number;
   revisionsIncluded: number;
-  videoLengthLimitSeconds: number; // max duration of final video
+  videoLengthLimitSeconds: number;
   maxSourceFiles: number;
   maxSourceFileSizeMB: number;
   includesColorGrading: boolean;
@@ -116,66 +98,20 @@ export interface AddonService {
   updatedAt: Date;
 }
 
-export const DEFAULT_ADDONS: Omit<AddonService, 'id' | 'createdAt' | 'updatedAt'>[] = [
-  {
-    name: 'Express Delivery (24h)',
-    description: 'Get your video within 24 hours',
-    price: 2000,
-    currency: 'INR',
-    deliveryTimeDaysAdditional: -2, // reduces base time
-    isActive: true,
-  },
-  {
-    name: 'Extra Revision',
-    description: 'One additional revision round',
-    price: 500,
-    currency: 'INR',
-    deliveryTimeDaysAdditional: 1,
-    isActive: true,
-  },
-  {
-    name: 'Source Files Delivery',
-    description: 'Receive project files (Premiere/After Effects)',
-    price: 1500,
-    currency: 'INR',
-    deliveryTimeDaysAdditional: 0,
-    isActive: true,
-  },
-  {
-    name: 'Vertical + Horizontal Versions',
-    description: 'Both 9:16 and 16:9 aspect ratios',
-    price: 1000,
-    currency: 'INR',
-    deliveryTimeDaysAdditional: 1,
-    isActive: true,
-  },
-  {
-    name: 'Custom Motion Graphics',
-    description: 'Animated logos, lower thirds, transitions',
-    price: 3000,
-    currency: 'INR',
-    deliveryTimeDaysAdditional: 2,
-    isActive: true,
-  },
-];
-
-// ============================================
 // Order Types
-// ============================================
-
 export type OrderStatus =
-  | 'pending'           // Order created, awaiting payment
-  | 'payment_pending'   // Payment initiated
-  | 'paid'              // Payment confirmed
-  | 'in_review'         // Editor reviewing requirements
-  | 'in_progress'       // Editor working on it
-  | 'review_ready'      // First draft ready for client review
-  | 'revision_requested' // Client requested changes
-  | 'revision_in_progress' // Editor making revisions
-  | 'completed'         // Final delivery done
-  | 'delivered'         // Client confirmed receipt
-  | 'cancelled'         // Order cancelled
-  | 'refunded';         // Payment refunded
+  | 'pending'
+  | 'payment_pending'
+  | 'paid'
+  | 'in_review'
+  | 'in_progress'
+  | 'review_ready'
+  | 'revision_requested'
+  | 'revision_in_progress'
+  | 'completed'
+  | 'delivered'
+  | 'cancelled'
+  | 'refunded';
 
 export type OrderStatusDisplay =
   | 'Pending Payment'
@@ -223,7 +159,7 @@ export const ORDER_STATUS_COLORS: Record<OrderStatus, 'default' | 'warning' | 's
 
 export interface Order {
   id: string;
-  orderNumber: string; // Human-readable: VE-2024-001234
+  orderNumber: string;
   clientId: string;
   clientEmail: string;
   clientName: string;
@@ -237,17 +173,12 @@ export interface Order {
   total: number;
   currency: 'INR';
   status: OrderStatus;
-  // Requirements
   requirements: string;
-  referenceLinks: string[]; // YouTube, Vimeo, Drive links
-  // Files
+  referenceLinks: string[];
   uploadedFiles: UploadedFile[];
-  // Delivery
   deliveryFiles: DeliveryFile[];
   deliveryLinks: DeliveryLink[];
-  // Communication
   messages: OrderMessage[];
-  // Timestamps
   createdAt: Date;
   updatedAt: Date;
   paidAt?: Date;
@@ -255,9 +186,7 @@ export interface Order {
   firstDraftAt?: Date;
   completedAt?: Date;
   deliveredAt?: Date;
-  // Admin notes
   adminNotes?: string;
-  // Revision tracking
   revisionCount: number;
   maxRevisions: number;
 }
@@ -267,8 +196,8 @@ export interface UploadedFile {
   fileName: string;
   originalName: string;
   mimeType: string;
-  size: number; // bytes
-  url: string; // Firebase Storage or Google Drive URL
+  size: number;
+  url: string;
   thumbnailUrl?: string;
   type: 'image' | 'video' | 'audio' | 'document';
   uploadedAt: Date;
@@ -282,14 +211,14 @@ export interface DeliveryFile {
   size: number;
   url: string;
   thumbnailUrl?: string;
-  version: number; // 1 = first draft, 2 = revision 1, etc.
+  version: number;
   uploadedAt: Date;
-  uploadedBy: string; // admin UID
+  uploadedBy: string;
 }
 
 export interface DeliveryLink {
   id: string;
-  label: string; // "Google Drive", "WeTransfer", "Vimeo", "Custom"
+  label: string;
   url: string;
   expiresAt?: Date;
   addedAt: Date;
@@ -310,97 +239,7 @@ export interface OrderMessage {
   createdAt: Date;
 }
 
-// ============================================
-// Payment Types (Razorpay)
-// ============================================
-
-export interface PaymentOrder {
-  id: string; // Razorpay order_id
-  amount: number; // in paise
-  currency: 'INR';
-  receipt: string; // Our order ID
-  status: 'created' | 'attempted' | 'paid';
-  attempts: number;
-  createdAt: number; // Unix timestamp
-}
-
-export interface PaymentVerification {
-  razorpayOrderId: string;
-  razorpayPaymentId: string;
-  razorpaySignature: string;
-}
-
-export interface PaymentDetails {
-  id: string;
-  orderId: string;
-  razorpayOrderId: string;
-  razorpayPaymentId?: string;
-  razorpaySignature?: string;
-  amount: number;
-  currency: 'INR';
-  method?: string; // 'upi', 'card', 'netbanking', 'wallet'
-  status: 'created' | 'pending' | 'success' | 'failed' | 'refunded';
-  paidAt?: Date;
-  refundedAt?: Date;
-  refundId?: string;
-  createdAt: Date;
-  updatedAt: Date;
-}
-
-// ============================================
-// Notification Types
-// ============================================
-
-export type NotificationType =
-  | 'order_created'
-  | 'payment_success'
-  | 'payment_failed'
-  | 'order_status_changed'
-  | 'new_message'
-  | 'delivery_ready'
-  | 'revision_requested'
-  | 'admin_note';
-
-export interface Notification {
-  id: string;
-  userId: string;
-  type: NotificationType;
-  title: string;
-  message: string;
-  orderId?: string;
-  isRead: boolean;
-  createdAt: Date;
-  readAt?: Date;
-}
-
-// ============================================
-// Google Drive Integration
-// ============================================
-
-export interface DriveFolder {
-  id: string;
-  name: string;
-  webViewLink: string;
-  createdAt: Date;
-}
-
-export interface DriveFile {
-  id: string;
-  name: string;
-  mimeType: string;
-  size: string; // bytes as string from Drive API
-  webViewLink: string;
-  webContentLink: string; // Direct download link
-  thumbnailLink?: string;
-  parents?: string[];
-  createdTime: string;
-  modifiedTime: string;
-}
-
-// ============================================
 // API Response Types
-// ============================================
-
 export interface ApiResponse<T = unknown> {
   success: boolean;
   data?: T;
@@ -415,126 +254,4 @@ export interface ApiResponse<T = unknown> {
     total?: number;
     totalPages?: number;
   };
-}
-
-export interface PaginatedResponse<T> extends ApiResponse<T[]> {
-  meta: {
-    page: number;
-    limit: number;
-    total: number;
-    totalPages: number;
-  };
-}
-
-// ============================================
-// Form Validation Schemas (Zod-ready types)
-// ============================================
-
-export interface CreateOrderFormData {
-  packageId: string;
-  addonIds: string[];
-  requirements: string;
-  referenceLinks: string[];
-  files: File[]; // Handled separately in form
-}
-
-export interface PortfolioFormData {
-  title: string;
-  description: string;
-  category: VideoCategory;
-  tags: string[];
-  videoUrl: string;
-  thumbnailFile: File | null;
-  isFeatured: boolean;
-}
-
-export interface PackageFormData {
-  name: string;
-  description: string;
-  shortDescription: string;
-  price: number;
-  features: string[];
-  deliveryTimeDays: number;
-  revisionsIncluded: number;
-  videoLengthLimitSeconds: number;
-  maxSourceFiles: number;
-  maxSourceFileSizeMB: number;
-  includesColorGrading: boolean;
-  includesSoundDesign: boolean;
-  includesMotionGraphics: boolean;
-  includesSubtitles: boolean;
-  isActive: boolean;
-  isPopular: boolean;
-}
-
-export interface AddonFormData {
-  name: string;
-  description: string;
-  price: number;
-  deliveryTimeDaysAdditional: number;
-  isActive: boolean;
-}
-
-// ============================================
-// Dashboard Stats
-// ============================================
-
-export interface DashboardStats {
-  totalOrders: number;
-  pendingOrders: number;
-  inProgressOrders: number;
-  completedOrders: number;
-  totalRevenue: number; // in paise
-  monthlyRevenue: number;
-  averageOrderValue: number;
-  conversionRate: number; // percentage
-  recentOrders: Order[];
-  topPackages: { packageId: string; name: string; count: number }[];
-}
-
-// ============================================
-// File Upload Constraints
-// ============================================
-
-export const FILE_UPLOAD_CONSTRAINTS = {
-  MAX_FILE_SIZE_MB: 500, // 500MB per file
-  MAX_TOTAL_SIZE_MB: 2000, // 2GB total per order
-  ALLOWED_IMAGE_TYPES: ['image/jpeg', 'image/png', 'image/webp', 'image/heic', 'image/heif'],
-  ALLOWED_VIDEO_TYPES: [
-    'video/mp4',
-    'video/quicktime',
-    'video/x-msvideo',
-    'video/x-matroska',
-    'video/webm',
-    'video/mpeg'
-  ],
-  ALLOWED_AUDIO_TYPES: ['audio/mpeg', 'audio/wav', 'audio/aac', 'audio/mp4', 'audio/ogg'],
-  ALLOWED_DOCUMENT_TYPES: ['application/pdf'],
-  MAX_FILES_PER_ORDER: 50,
-} as const;
-
-// ============================================
-// Utility Types
-// ============================================
-
-export type DeepPartial<T> = {
-  [P in keyof T]?: T[P] extends object ? DeepPartial<T[P]> : T[P];
-};
-
-export type WithTimestamps<T> = T & {
-  createdAt: Date;
-  updatedAt: Date;
-};
-
-export type FirestoreTimestamp = {
-  toDate(): Date;
-  seconds: number;
-  nanoseconds: number;
-};
-
-export function convertFirestoreTimestamp(ts: FirestoreTimestamp | Date | undefined): Date | undefined {
-  if (!ts) return undefined;
-  if (ts instanceof Date) return ts;
-  if (typeof ts === 'object' && 'toDate' in ts) return ts.toDate();
-  return new Date(ts as unknown as string | number);
 }

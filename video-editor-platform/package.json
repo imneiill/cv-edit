@@ -1,7 +1,7 @@
 {
   "name": "video-editor-platform",
   "version": "1.0.0",
-  "description": "Video editing service booking platform for freelance editors",
+  "description": "Video editing service booking platform",
   "private": true,
   "workspaces": [
     "client",
@@ -15,9 +15,7 @@
     "build": "npm run build --workspaces",
     "build:client": "npm run build --workspace=client",
     "build:server": "npm run build --workspace=server",
-    "deploy:functions": "npm run deploy --workspace=server",
-    "lint": "npm run lint --workspaces",
-    "test": "npm run test --workspaces"
+    "start": "npm run start --workspace=server"
   },
   "devDependencies": {
     "concurrently": "^8.2.2"
